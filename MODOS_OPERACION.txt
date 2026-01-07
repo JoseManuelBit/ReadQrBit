@@ -1,0 +1,327 @@
+╔════════════════════════════════════════════════════════════════════╗
+║           MODOS DE OPERACIÓN - MANUAL vs AUTOMÁTICO               ║
+║              Lector de Códigos QR - AFIP                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📋 DESCRIPCIÓN DE MODOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+La aplicación soporta DOS modos de operación:
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  MODO MANUAL (por defecto)                                         │
+└────────────────────────────────────────────────────────────────────┘
+
+  ✅ Uso: Desarrollo, Pruebas, Capacitación
+
+  Comportamiento:
+    1. Abre la ventana
+    2. Usuario escanea el código QR
+    3. Muestra los datos decodificados
+    4. Usuario decide:
+       • Confirmar → Guarda y cierra
+       • Limpiar → Vuelve a escanear
+       • Cancelar → Cierra sin guardar
+
+  Comando:
+    ReadQR.exe
+    
+  Desde Clarion:
+    RUN('ReadQR.exe', 1)
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  MODO AUTOMÁTICO (--auto)                                          │
+└────────────────────────────────────────────────────────────────────┘
+
+  ✅ Uso: Producción, Operación normal
+
+  Comportamiento:
+    1. Abre la ventana
+    2. Usuario escanea el código QR
+    3. Automáticamente:
+       • Guarda datos_qr.txt
+       • Cierra la aplicación
+    4. Sin mensajes de confirmación
+    5. Proceso transparente para el usuario
+
+  Comando:
+    ReadQR.exe --auto
+    
+  Desde Clarion:
+    RUN('ReadQR.exe --auto', 1)
+
+  Opciones adicionales:
+    ReadQR.exe --auto --timeout 60
+    (Espera máximo 60 segundos)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ⚙️ PARÁMETROS DE LÍNEA DE COMANDOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  --auto, --automatico
+    Activa el modo automático
+    La aplicación guarda y cierra automáticamente
+    Sin confirmaciones ni mensajes al usuario
+
+  --timeout SEGUNDOS
+    Solo en modo automático
+    Tiempo máximo de espera para escanear
+    Por defecto: 30 segundos
+    Si expira, cierra con código de salida 2
+
+  Ejemplos:
+    ReadQR.exe --auto
+    ReadQR.exe --auto --timeout 60
+    ReadQR.exe --automatico --timeout 45
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🔢 CÓDIGOS DE SALIDA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  0 = Éxito
+      • Datos guardados correctamente
+      • datos_qr.txt generado
+
+  1 = Error o Cancelado
+      • Usuario canceló (modo manual)
+      • Error al procesar o guardar
+      • error_qr.txt generado (modo automático)
+
+  2 = Timeout (solo modo automático)
+      • No se escaneó nada en el tiempo establecido
+      • La aplicación se cerró automáticamente
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📊 COMPARACIÓN DE MODOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Característica           │ Manual      │ Automático
+  ─────────────────────────┼─────────────┼─────────────
+  Ventana visible          │     ✓       │      ✓
+  Botones visibles         │     ✓       │      ✓
+  Requiere confirmación    │     ✓       │      ✗
+  Cierre automático        │     ✗       │      ✓
+  Mensajes al usuario      │     ✓       │      ✗
+  Opción limpiar           │     ✓       │      ✗
+  Opción cancelar          │     ✓       │      ✗
+  Timeout configurable     │     ✗       │      ✓
+  Indicador en título      │     ✗       │      ✓
+  Ideal para producción    │     ✗       │      ✓
+  Ideal para pruebas       │     ✓       │      ✗
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 💼 USO DESDE CLARION 5.5
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+┌────────────────────────────────────────────────────────────────────┐
+│  EJEMPLO 1: Modo Variable (Recomendado)                            │
+└────────────────────────────────────────────────────────────────────┘
+
+! Declarar variable global
+GLO:ModoProduccion      BYTE    ! TRUE = producción, FALSE = pruebas
+
+! En el inicio de la aplicación (o config)
+GLO:ModoProduccion = TRUE   ! Cambiar a FALSE para pruebas
+
+! En el procedimiento que lee el QR
+LEER_QR                 PROCEDURE
+RutaExe                 STRING(255)
+  CODE
+  RutaExe = 'ReadQR.exe'
+  
+  IF GLO:ModoProduccion
+    ! PRODUCCIÓN: Automático, sin intervención del usuario
+    RUN(RutaExe & ' --auto', 1)
+  ELSE
+    ! PRUEBAS: Manual, con botones para el usuario
+    RUN(RutaExe, 1)
+  END
+  
+  ! Leer el archivo generado
+  ! ... código para leer datos_qr.txt ...
+  
+  RETURN
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  EJEMPLO 2: Siempre Automático (Producción)                       │
+└────────────────────────────────────────────────────────────────────┘
+
+LEER_QR_PRODUCCION      PROCEDURE
+  CODE
+  ! Modo automático con timeout de 45 segundos
+  RUN('ReadQR.exe --auto --timeout 45', 1)
+  
+  ! Verificar que se generó el archivo
+  IF EXISTS('datos_qr.txt')
+    ! Procesar datos
+  ELSE
+    MESSAGE('No se pudo leer el código QR', 'Error')
+  END
+  
+  RETURN
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  EJEMPLO 3: Siempre Manual (Desarrollo)                           │
+└────────────────────────────────────────────────────────────────────┘
+
+LEER_QR_PRUEBAS         PROCEDURE
+  CODE
+  ! Modo manual para ver la ventana y probar botones
+  RUN('ReadQR.exe', 1)
+  
+  ! Leer el archivo si se generó
+  IF EXISTS('datos_qr.txt')
+    ! Procesar datos
+  END
+  
+  RETURN
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  EJEMPLO 4: Verificar Código de Salida                            │
+└────────────────────────────────────────────────────────────────────┘
+
+LEER_QR_CON_VERIFICACION PROCEDURE
+CodigoSalida            SIGNED
+  CODE
+  ! Ejecutar en modo automático
+  CodigoSalida = RUN('ReadQR.exe --auto', 1)
+  
+  CASE CodigoSalida
+  OF 0
+    ! Éxito - procesar datos
+    MESSAGE('Datos leídos correctamente')
+    
+  OF 1
+    ! Error o cancelado
+    IF EXISTS('error_qr.txt')
+      ! Leer mensaje de error
+    END
+    MESSAGE('Error al leer código QR', 'Error')
+    
+  OF 2
+    ! Timeout
+    MESSAGE('Se agotó el tiempo de espera', 'Advertencia')
+  END
+  
+  RETURN
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🎯 RECOMENDACIONES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  DURANTE EL DESARROLLO:
+    ✅ Usar modo MANUAL
+    ✅ Sin parámetro --auto
+    ✅ Permite ver la ventana y probar botones
+    ✅ Ayuda a detectar problemas
+    ✅ Comando: RUN('ReadQR.exe', 1)
+
+  EN PRODUCCIÓN:
+    ✅ Usar modo AUTOMÁTICO
+    ✅ Con parámetro --auto
+    ✅ Proceso transparente para el usuario
+    ✅ Más rápido y eficiente
+    ✅ Comando: RUN('ReadQR.exe --auto', 1)
+
+  ESTRATEGIA HÍBRIDA:
+    ✅ Variable global para controlar el modo
+    ✅ Fácil de cambiar según el entorno
+    ✅ Un solo código fuente
+    ✅ Ver Ejemplo 1 arriba
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🔍 DIFERENCIAS VISUALES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  MODO MANUAL:
+  ┌────────────────────────────────────────────────┐
+  │ Lector de Código QR - AFIP                     │
+  ├────────────────────────────────────────────────┤
+  │ Escanee el código QR:                          │
+  │ [_____________________________________________] │
+  │                                                │
+  │ Datos del QR:                                  │
+  │ ┌────────────────────────────────────────────┐ │
+  │ │ (datos decodificados)                      │ │
+  │ └────────────────────────────────────────────┘ │
+  │                                                │
+  │ [Confirmar] [Limpiar] [Cancelar]               │
+  └────────────────────────────────────────────────┘
+
+
+  MODO AUTOMÁTICO:
+  ┌────────────────────────────────────────────────┐
+  │ Lector de Código QR - AFIP [MODO AUTOMÁTICO]   │
+  ├────────────────────────────────────────────────┤
+  │ Escanee el código QR:                          │
+  │ [_____________________________________________] │
+  │                                                │
+  │ Datos del QR:                                  │
+  │ ┌────────────────────────────────────────────┐ │
+  │ │ (datos decodificados)                      │ │
+  │ └────────────────────────────────────────────┘ │
+  │                                                │
+  │ [Confirmar] [Limpiar] [Cancelar]  🤖 Modo Auto │
+  └────────────────────────────────────────────────┘
+                   ↓
+            (cierre automático)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ⚠️ CONSIDERACIONES IMPORTANTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. En modo automático, la ventana se cierra 500ms después
+     de decodificar el QR. Esto da tiempo para que el usuario
+     vea brevemente los datos.
+
+  2. El timeout por defecto (30 segundos) evita que la
+     aplicación quede abierta indefinidamente si el usuario
+     no escanea nada.
+
+  3. Los botones siguen siendo visibles en modo automático,
+     pero el usuario normalmente no tiene tiempo de usarlos
+     antes del cierre automático.
+
+  4. En modo automático, si hay un error, se guarda en
+     error_qr.txt en lugar de mostrar un mensaje.
+
+  5. El archivo datos_qr.txt siempre se genera en la
+     carpeta actual de ejecución (donde está Clarion).
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📝 PRUEBAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Para probar ambos modos desde línea de comandos:
+
+  1. Modo Manual:
+     ReadQR.exe
+
+  2. Modo Automático:
+     ReadQR.exe --auto
+
+  3. Con timeout personalizado:
+     ReadQR.exe --auto --timeout 60
+
+  4. Ver ayuda:
+     ReadQR.exe --help
+
+
+════════════════════════════════════════════════════════════════════
+Versión: 1.0 | Fecha: Diciembre 2025
+════════════════════════════════════════════════════════════════════

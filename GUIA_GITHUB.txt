@@ -1,0 +1,291 @@
+╔════════════════════════════════════════════════════════════════════╗
+║              GUÍA PARA SUBIR A GITHUB                              ║
+║              Lector de Códigos QR - AFIP                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ PASO 1: INSTALAR GIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Si Git no está instalado:
+
+1. Descargar Git desde:
+   https://git-scm.com/download/win
+
+2. Ejecutar el instalador
+   - Aceptar todas las opciones por defecto
+   - Marcar "Git Bash Here" y "Git GUI Here"
+
+3. Cerrar y volver a abrir PowerShell/CMD
+
+4. Verificar instalación:
+   git --version
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ PASO 2: CONFIGURAR GIT (PRIMERA VEZ)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Configurar nombre y email:
+
+  git config --global user.name "Tu Nombre"
+  git config --global user.email "tu@email.com"
+
+Verificar configuración:
+
+  git config --list
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ PASO 3: INICIALIZAR REPOSITORIO LOCAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+OPCIÓN A: Usar script automático
+────────────────────────────────
+
+  init_git.bat
+
+
+OPCIÓN B: Comandos manuales
+───────────────────────────
+
+1. Inicializar repositorio:
+   git init
+
+2. Agregar archivos:
+   git add .
+
+3. Crear commit inicial:
+   git commit -m "Initial commit - Lector QR AFIP v1.0"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ PASO 4: CREAR REPOSITORIO EN GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Ir a: https://github.com/new
+
+2. Configurar repositorio:
+   ┌────────────────────────────────────────────┐
+   │ Repository name: ReadQrBit                 │
+   │ Description: Lector de Códigos QR - AFIP   │
+   │ Public ○  Private ●                        │
+   │ □ Add a README file (NO marcar)            │
+   │ □ Add .gitignore (NO marcar)               │
+   │ □ Choose a license (NO marcar)             │
+   └────────────────────────────────────────────┘
+
+3. Click "Create repository"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ PASO 5: CONECTAR REPOSITORIO LOCAL CON GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Después de crear el repositorio en GitHub, ejecutar:
+
+1. Agregar repositorio remoto:
+   git remote add origin https://github.com/TU-USUARIO/ReadQrBit.git
+
+2. Renombrar rama a 'main':
+   git branch -M main
+
+3. Subir código:
+   git push -u origin main
+
+Ejemplo completo:
+  git remote add origin https://github.com/juan-perez/ReadQrBit.git
+  git branch -M main
+  git push -u origin main
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ PASO 6: AUTENTICACIÓN EN GITHUB
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Al hacer push, GitHub pedirá autenticación:
+
+OPCIÓN A: GitHub CLI (recomendado)
+──────────────────────────────────
+1. Instalar GitHub CLI:
+   https://cli.github.com/
+
+2. Autenticar:
+   gh auth login
+
+
+OPCIÓN B: Personal Access Token
+───────────────────────────────
+1. Ir a: https://github.com/settings/tokens
+2. Click "Generate new token (classic)"
+3. Seleccionar scopes: repo
+4. Copiar el token generado
+5. Usar como contraseña al hacer push
+
+
+OPCIÓN C: SSH
+────────────
+1. Generar clave SSH:
+   ssh-keygen -t ed25519 -C "tu@email.com"
+
+2. Agregar clave a GitHub:
+   https://github.com/settings/keys
+
+3. Cambiar URL remota:
+   git remote set-url origin git@github.com:TU-USUARIO/ReadQrBit.git
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ COMANDOS ÚTILES DE GIT
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Ver estado:
+  git status
+
+Ver historial:
+  git log --oneline
+
+Agregar archivos:
+  git add .                    # Todos los archivos
+  git add archivo.py           # Archivo específico
+
+Hacer commit:
+  git commit -m "Mensaje del commit"
+
+Subir cambios:
+  git push
+
+Bajar cambios:
+  git pull
+
+Ver remotos:
+  git remote -v
+
+Crear rama:
+  git branch nombre-rama
+  git checkout nombre-rama
+  # O en un solo comando:
+  git checkout -b nombre-rama
+
+Cambiar de rama:
+  git checkout main
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ WORKFLOW TÍPICO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Después de hacer cambios:
+
+1. Ver qué cambió:
+   git status
+
+2. Agregar cambios:
+   git add .
+
+3. Hacer commit:
+   git commit -m "Descripción de los cambios"
+
+4. Subir a GitHub:
+   git push
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ARCHIVOS IMPORTANTES DEL REPOSITORIO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ README.md              - Descripción del proyecto (se ve en GitHub)
+✅ LICENSE                - Licencia MIT
+✅ .gitignore             - Archivos a ignorar
+✅ CHANGELOG.md           - Historial de cambios
+✅ ReadQr.py              - Código principal
+✅ *.bat                  - Scripts de compilación
+✅ *.txt                  - Documentación
+✅ *.clw                  - Ejemplos Clarion
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ARCHIVOS IGNORADOS (.gitignore)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Estos archivos NO se suben a GitHub:
+
+  __pycache__/           - Cache de Python
+  dist/                  - Ejecutables generados
+  build/                 - Archivos de compilación
+  datos_qr.txt           - Archivo generado por la app
+  error_qr.txt           - Logs de errores
+  test_output.txt        - Salida de pruebas
+  *.pyc                  - Bytecode de Python
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ESTRUCTURA RECOMENDADA PARA RELEASES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Cuando esté listo para una release:
+
+1. Actualizar CHANGELOG.md con los cambios
+
+2. Compilar ejecutables:
+   build_exe.bat
+
+3. Crear tag de versión:
+   git tag -a v1.0.0 -m "Version 1.0.0"
+   git push origin v1.0.0
+
+4. Crear Release en GitHub:
+   - Ir a: https://github.com/TU-USUARIO/ReadQrBit/releases/new
+   - Seleccionar el tag v1.0.0
+   - Título: "Versión 1.0.0 - Release inicial"
+   - Descripción: Copiar de CHANGELOG.md
+   - Adjuntar archivos:
+     * ReadQR_x32.exe
+     * ReadQR_x64.exe
+   - Publicar release
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ SOLUCIÓN DE PROBLEMAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Error: "Git no se reconoce"
+  → Instalar Git desde https://git-scm.com/download/win
+  → Reiniciar terminal después de instalar
+
+Error: "Authentication failed"
+  → Usar Personal Access Token en lugar de contraseña
+  → O autenticar con GitHub CLI: gh auth login
+
+Error: "Repository not found"
+  → Verificar URL del repositorio
+  → Verificar permisos de acceso
+
+Error: "Updates were rejected"
+  → Hacer pull primero: git pull origin main
+  → Luego push: git push origin main
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ RESUMEN RÁPIDO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PRIMERA VEZ:
+  1. Instalar Git
+  2. git config --global user.name "Tu Nombre"
+  3. git config --global user.email "tu@email.com"
+  4. Ejecutar: init_git.bat
+  5. Crear repositorio en GitHub
+  6. git remote add origin https://github.com/TU-USUARIO/ReadQrBit.git
+  7. git push -u origin main
+
+CAMBIOS POSTERIORES:
+  1. git add .
+  2. git commit -m "Descripción"
+  3. git push
+
+
+════════════════════════════════════════════════════════════════════
+Versión: 1.0 | Fecha: Enero 2026
+════════════════════════════════════════════════════════════════════

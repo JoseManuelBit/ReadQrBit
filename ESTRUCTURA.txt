@@ -1,0 +1,208 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                   ESTRUCTURA DEL PROYECTO                          ║
+║              Lector de Códigos QR - AFIP                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+📁 ReadQrBit/
+│
+├── 📄 ReadQr.py                          ⭐ APLICACIÓN PRINCIPAL
+│   └─ Ventana con campo de entrada
+│   └─ Decodificador de QR (Base64 + JSON)
+│   └─ Botones: Confirmar, Limpiar, Cancelar
+│   └─ Genera: datos_qr.txt
+│
+├── 📄 build_exe.bat                      🔨 GENERADOR DE .EXE
+│   └─ Usa PyInstaller
+│   └─ Crea: dist/ReadQR.exe
+│
+├── 📄 install_dependencies.bat           📦 INSTALADOR
+│   └─ Instala PyInstaller
+│
+├── 📄 run_tests.py                       ✅ SUITE DE PRUEBAS
+│   └─ Test de decodificación
+│   └─ Test de formateo
+│   └─ Test de guardado
+│   └─ Test de manejo de errores
+│
+├── 📄 test_decode.py                     🧪 PRUEBA SIMPLE
+│   └─ Decodifica una URL de ejemplo
+│
+├── 📄 ejemplo_clarion_completo.clw       💼 INTEGRACIÓN CLARION
+│   └─ Código completo para Clarion 5.5
+│   └─ Estructuras de datos
+│   └─ Funciones de extracción
+│   └─ Ejemplo de ventana
+│
+├── 📄 integracion_clarion.clw            💼 EJEMPLO BÁSICO CLARION
+│   └─ Código básico de integración
+│
+├── 📄 INICIO_RAPIDO.txt                  🚀 GUÍA DE INICIO
+│   └─ Pasos 1-2-3 para comenzar
+│
+├── 📄 MANUAL_USUARIO.txt                 📖 MANUAL COMPLETO
+│   └─ Documentación detallada
+│   └─ Solución de problemas
+│
+├── 📄 README.txt                         ℹ️ INFORMACIÓN GENERAL
+│   └─ Descripción del proyecto
+│   └─ Formato del QR
+│
+└── 📄 ESTRUCTURA.txt                     📋 ESTE ARCHIVO
+
+
+════════════════════════════════════════════════════════════════════
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  FLUJO DE TRABAJO                                                  │
+└────────────────────────────────────────────────────────────────────┘
+
+1. DESARROLLO
+   ┌─────────────────────────────────────────┐
+   │ ReadQr.py                               │ ← Código Python
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ run_tests.py                            │ ← Pruebas
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ build_exe.bat                           │ ← Compilación
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ dist/ReadQR.exe                         │ ← Ejecutable
+   └─────────────────────────────────────────┘
+
+
+2. USO DESDE CLARION
+   ┌─────────────────────────────────────────┐
+   │ Aplicación Clarion 5.5                  │
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ RUN('ReadQR.exe', 1)                    │ ← Ejecutar
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ Usuario escanea código QR               │
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ Usuario confirma datos                  │
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ datos_qr.txt                            │ ← Archivo generado
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ Clarion lee datos_qr.txt                │ ← Procesar datos
+   └─────────────────────────────────────────┘
+
+
+3. FORMATO DEL CÓDIGO QR
+   ┌─────────────────────────────────────────┐
+   │ URL del QR                              │
+   │ https://www.arca.gob.ar/fe/qr/?p=...   │
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ Parámetro 'p' (Base64)                  │
+   │ eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNS0...     │
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ JSON Decodificado                       │
+   │ {                                       │
+   │   "ver": 1,                             │
+   │   "fecha": "2025-09-01",                │
+   │   "cuit": 20168569212,                  │
+   │   "importe": 1863499.33,                │
+   │   ...                                   │
+   │ }                                       │
+   └─────────────────────────────────────────┘
+                    ↓
+   ┌─────────────────────────────────────────┐
+   │ Datos Formateados                       │
+   │ CUIT: 20.168.569.212                    │
+   │ Importe: $ 1,863,499.33                 │
+   │ Fecha: 2025-09-01                       │
+   │ ...                                     │
+   └─────────────────────────────────────────┘
+
+
+════════════════════════════════════════════════════════════════════
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  ARCHIVOS PARA CADA USUARIO                                        │
+└────────────────────────────────────────────────────────────────────┘
+
+👨‍💻 DESARROLLADOR PYTHON:
+   ✓ ReadQr.py
+   ✓ run_tests.py
+   ✓ test_decode.py
+   ✓ build_exe.bat
+   ✓ install_dependencies.bat
+
+👨‍💼 DESARROLLADOR CLARION:
+   ✓ dist/ReadQR.exe
+   ✓ ejemplo_clarion_completo.clw
+   ✓ integracion_clarion.clw
+
+👤 USUARIO FINAL:
+   ✓ dist/ReadQR.exe
+   ✓ MANUAL_USUARIO.txt
+   ✓ INICIO_RAPIDO.txt
+
+📚 DOCUMENTACIÓN:
+   ✓ README.txt
+   ✓ MANUAL_USUARIO.txt
+   ✓ INICIO_RAPIDO.txt
+   ✓ ESTRUCTURA.txt
+
+
+════════════════════════════════════════════════════════════════════
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  DEPENDENCIAS                                                      │
+└────────────────────────────────────────────────────────────────────┘
+
+RUNTIME (para usar el .exe):
+   ✓ Windows 7 o superior
+   ✓ Lector de códigos QR
+
+DESARROLLO (para modificar el código):
+   ✓ Python 3.7 o superior
+   ✓ tkinter (incluido en Python)
+   ✓ PyInstaller (para generar .exe)
+
+LIBRERÍAS PYTHON USADAS:
+   ✓ tkinter          - Interfaz gráfica
+   ✓ base64           - Decodificación
+   ✓ json             - Parseo de datos
+   ✓ urllib.parse     - Extracción de parámetros URL
+   ✓ sys              - Control de salida
+
+
+════════════════════════════════════════════════════════════════════
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PRÓXIMOS PASOS                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+□ 1. Leer INICIO_RAPIDO.txt
+□ 2. Ejecutar: python run_tests.py
+□ 3. Ejecutar: install_dependencies.bat
+□ 4. Ejecutar: build_exe.bat
+□ 5. Probar: dist\ReadQR.exe
+□ 6. Integrar con Clarion usando ejemplo_clarion_completo.clw
+
+
+════════════════════════════════════════════════════════════════════
+Versión: 1.0 | Fecha: Diciembre 2025
+════════════════════════════════════════════════════════════════════

@@ -1,0 +1,206 @@
+╔══════════════════════════════════════════════════════════════════╗
+║          MANUAL DE USUARIO - LECTOR DE CÓDIGOS QR AFIP          ║
+╚══════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 1. DESCRIPCIÓN                                                   │
+└──────────────────────────────────────────────────────────────────┘
+
+Aplicación desarrollada en Python para leer y decodificar códigos QR
+de facturas electrónicas de AFIP (Argentina).
+
+El código QR contiene una URL con un parámetro codificado en Base64
+que incluye toda la información del comprobante fiscal.
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 2. REQUISITOS                                                    │
+└──────────────────────────────────────────────────────────────────┘
+
+- Windows 7 o superior
+- Lector de códigos QR compatible (USB o Bluetooth)
+- El archivo ReadQR.exe (generado)
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 3. INSTALACIÓN                                                   │
+└──────────────────────────────────────────────────────────────────┘
+
+OPCIÓN A: Usar el ejecutable directamente
+  1. Copiar ReadQR.exe a la carpeta deseada
+  2. Ejecutar ReadQR.exe
+
+OPCIÓN B: Generar el ejecutable desde el código fuente
+  1. Ejecutar: install_dependencies.bat
+  2. Ejecutar: build_exe.bat
+  3. El archivo ReadQR.exe se creará en la carpeta "dist"
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 4. USO DE LA APLICACIÓN                                          │
+└──────────────────────────────────────────────────────────────────┘
+
+PASO 1: Iniciar la aplicación
+  - Ejecutar ReadQR.exe
+  - Se abrirá una ventana con un campo de entrada
+
+PASO 2: Escanear el código QR
+  - El cursor estará automáticamente en el campo de entrada
+  - Usar el lector de códigos QR para escanear
+  - La URL se ingresará automáticamente
+  - La aplicación procesará los datos automáticamente
+
+PASO 3: Verificar los datos
+  - Los datos decodificados se mostrarán en pantalla
+  - Revisar que la información sea correcta
+
+PASO 4: Confirmar, Limpiar o Cancelar
+  
+  CONFIRMAR:
+    - Guarda los datos en el archivo "datos_qr.txt"
+    - Cierra la aplicación automáticamente
+    - Código de salida: 0 (éxito)
+  
+  LIMPIAR:
+    - Borra los datos actuales
+    - Permite escanear otro código QR
+    - El cursor vuelve al campo de entrada
+  
+  CANCELAR:
+    - Cierra la aplicación sin guardar
+    - Código de salida: 1 (cancelado)
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 5. ARCHIVO DE SALIDA                                             │
+└──────────────────────────────────────────────────────────────────┘
+
+Archivo: datos_qr.txt
+Ubicación: Misma carpeta donde se ejecuta el .exe
+
+Contenido:
+  - Sección 1: Datos formateados (fácil lectura)
+  - Sección 2: JSON original (para procesamiento)
+
+Ejemplo de contenido:
+  ============================================================
+  DATOS DEL CÓDIGO QR - AFIP
+  ============================================================
+  
+  Versión......................... 1
+  Fecha........................... 2025-09-01
+  CUIT............................ 20.168.569.212
+  Punto de Venta.................. 1
+  Tipo de Comprobante............. 1
+  Número de Comprobante........... 234
+  Importe......................... $ 1,863,499.33
+  Moneda.......................... PES
+  Cotización...................... 1
+  Tipo Doc. Receptor.............. 80
+  Nro. Doc. Receptor.............. 30.527.151.453
+  Tipo Código Autorización........ E
+  Código de Autorización.......... 75352400974878
+  
+  ============================================================
+  
+  JSON Original:
+  {
+    "ver": 1,
+    "fecha": "2025-09-01",
+    "cuit": 20168569212,
+    ...
+  }
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 6. INTEGRACIÓN CON CLARION 5.5                                   │
+└──────────────────────────────────────────────────────────────────┘
+
+Código de ejemplo en Clarion:
+
+  ! Ejecutar el lector de QR
+  RUN('c:\ruta\al\ReadQR.exe', 1)
+  
+  ! Leer el archivo generado
+  OPEN(ArchivoQR)
+  LOOP
+    GET(ArchivoQR)
+    IF ERROR() THEN BREAK.
+    ! Procesar la línea
+  END
+  CLOSE(ArchivoQR)
+
+Ver el archivo "integracion_clarion.clw" para código completo.
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 7. SOLUCIÓN DE PROBLEMAS                                         │
+└──────────────────────────────────────────────────────────────────┘
+
+PROBLEMA: El lector no ingresa el código
+SOLUCIÓN: 
+  - Verificar que el lector esté configurado para enviar ENTER
+  - Verificar que el cursor esté en el campo de entrada
+  - Probar pegando manualmente una URL de ejemplo
+
+PROBLEMA: Error al decodificar
+SOLUCIÓN:
+  - Verificar que la URL comience con:
+    https://www.arca.gob.ar/fe/qr/?p=
+  - Verificar que el parámetro 'p' contenga datos válidos
+
+PROBLEMA: No se genera el archivo datos_qr.txt
+SOLUCIÓN:
+  - Verificar permisos de escritura en la carpeta
+  - Ejecutar como administrador si es necesario
+  - Verificar que se presione el botón "Confirmar"
+
+PROBLEMA: La ventana se cierra inmediatamente
+SOLUCIÓN:
+  - Verificar que no haya errores de Python
+  - Ejecutar desde línea de comandos para ver errores:
+    ReadQR.exe
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 8. DATOS TÉCNICOS                                                │
+└──────────────────────────────────────────────────────────────────┘
+
+Lenguaje: Python 3.x
+Framework GUI: tkinter (incluido en Python)
+Codificación: Base64
+Formato de datos: JSON
+
+Campos del código QR:
+  - ver: Versión del formato
+  - fecha: Fecha del comprobante (YYYY-MM-DD)
+  - cuit: CUIT del emisor
+  - ptoVta: Punto de venta
+  - tipoCmp: Tipo de comprobante
+  - nroCmp: Número de comprobante
+  - importe: Importe total
+  - moneda: Código de moneda
+  - ctz: Cotización de la moneda
+  - tipoDocRec: Tipo de documento del receptor
+  - nroDocRec: Número de documento del receptor
+  - tipoCodAut: Tipo de código de autorización
+  - codAut: Código de autorización de AFIP
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 9. SOPORTE                                                       │
+└──────────────────────────────────────────────────────────────────┘
+
+Para más información sobre el formato del código QR de AFIP:
+https://www.afip.gob.ar/fe/documentos/RECE.pdf
+
+
+┌──────────────────────────────────────────────────────────────────┐
+│ 10. LICENCIA                                                     │
+└──────────────────────────────────────────────────────────────────┘
+
+Este software se proporciona "tal cual", sin garantías de ningún tipo.
+Desarrollado para uso interno con sistemas Clarion 5.5.
+
+Versión: 1.0
+Fecha: Diciembre 2025

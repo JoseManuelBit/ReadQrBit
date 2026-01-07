@@ -1,0 +1,251 @@
+╔════════════════════════════════════════════════════════════════════╗
+║     RESUMEN: COMPATIBILIDAD WINDOWS 32/64 BITS                     ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ✅ SOLUCIÓN IMPLEMENTADA
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Se han actualizado los scripts de compilación para soportar tanto
+Windows de 32 bits como de 64 bits.
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  OPCIÓN 1: EJECUTABLE UNIVERSAL (RECOMENDADO) ⭐                ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Generar SOLO la versión de 32 bits que funciona en TODOS los Windows.
+
+  ✅ Ventajas:
+     • Funciona en Windows de 32 bits
+     • Funciona en Windows de 64 bits
+     • Solo un archivo .exe para distribuir
+     • Más simple de mantener
+
+  📋 Requisitos:
+     • Python 32-bit instalado
+
+  🔧 Cómo hacerlo:
+     1. Descargar Python 32-bit:
+        https://www.python.org/downloads/
+        Elegir: "Windows installer (32-bit)"
+     
+     2. Durante instalación:
+        ☑ Add Python to PATH
+        Ruta sugerida: C:\Python312-32
+     
+     3. Instalar PyInstaller:
+        C:\Python312-32\python.exe -m pip install pyinstaller
+     
+     4. Generar ejecutable:
+        C:\Python312-32\python.exe -m PyInstaller ^
+          --onefile --windowed ^
+          --name=ReadQR ^
+          --icon=NONE ReadQr.py
+     
+     5. Distribuir:
+        dist\ReadQR.exe
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  OPCIÓN 2: AMBAS VERSIONES (ÓPTIMO)                             ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Generar una versión de 32 bits Y otra de 64 bits.
+
+  ✅ Ventajas:
+     • Máximo rendimiento en cada plataforma
+     • Más profesional
+
+  ⚠ Desventajas:
+     • Requiere Python 32-bit Y 64-bit instalados
+     • Dos archivos para distribuir
+
+  📋 Requisitos:
+     • Python 32-bit: C:\Python312-32
+     • Python 64-bit: C:\Python312-64
+
+  🔧 Cómo hacerlo:
+     1. Instalar ambas versiones de Python
+     
+     2. Instalar PyInstaller en ambas:
+        C:\Python312-32\python.exe -m pip install pyinstaller
+        C:\Python312-64\python.exe -m pip install pyinstaller
+     
+     3. Editar build_both_versions.bat
+        Ajustar rutas PYTHON32 y PYTHON64
+     
+     4. Ejecutar:
+        build_both_versions.bat
+     
+     5. Distribuir:
+        dist\ReadQR_x32.exe → Windows 32 bits
+        dist\ReadQR_x64.exe → Windows 64 bits
+
+
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃  OPCIÓN 3: SOLO 64 BITS (LIMITADO)                              ┃
+┗━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┛
+
+Si solo tiene Python de 64 bits (situación actual).
+
+  ✅ Ventajas:
+     • No requiere instalación adicional
+     • Funciona en la mayoría de Windows modernos
+
+  ⚠ Desventajas:
+     • NO funciona en Windows de 32 bits
+     • Incompatible con sistemas antiguos
+
+  🔧 Cómo hacerlo:
+     1. Ejecutar: install_dependencies.bat
+     2. Ejecutar: build_exe.bat
+     3. El .exe solo funcionará en Windows de 64 bits
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📁 ARCHIVOS CREADOS/ACTUALIZADOS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  ✅ build_exe.bat
+     → Actualizado para detectar arquitectura
+     → Genera ReadQR_x32.exe o ReadQR_x64.exe según Python
+     → Copia también como ReadQR.exe
+
+  ✅ build_both_versions.bat (NUEVO)
+     → Script para generar ambas versiones
+     → Requiere Python 32 y 64 bits
+
+  ✅ COMPATIBILIDAD_32_64_BITS.txt (NUEVO)
+     → Guía completa sobre compatibilidad
+     → Instrucciones detalladas paso a paso
+     → Preguntas frecuentes
+
+  ✅ verificar_arquitectura.bat (NUEVO)
+     → Verifica qué Python está instalado
+     → Muestra arquitectura actual
+
+  ✅ verificar_compatibilidad.py (NUEVO)
+     → Verificación completa del sistema
+     → Recomendaciones personalizadas
+     → Uso: python verificar_compatibilidad.py
+
+  ✅ INICIO_RAPIDO.txt
+     → Actualizado con nota sobre compatibilidad
+
+  ✅ README.txt
+     → Actualizado con sección de compatibilidad
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🎯 RECOMENDACIÓN ESPECÍFICA PARA CLARION 5.5
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  🏆 USAR OPCIÓN 1: EJECUTABLE UNIVERSAL DE 32 BITS
+
+  Razones:
+  
+  1. Clarion 5.5 es una aplicación de 32 bits
+  
+  2. Los sistemas que ejecutan Clarion 5.5 pueden ser:
+     • Windows 7/8/10/11 de 64 bits
+     • Windows XP/7 de 32 bits (sistemas antiguos)
+  
+  3. Un ejecutable de 32 bits funcionará en TODOS estos casos
+  
+  4. Simplicidad: Solo un archivo .exe para distribuir
+  
+  5. No hay pérdida de rendimiento significativa
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📝 PASOS RÁPIDOS (SI TIENE PYTHON 64-BIT)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Su situación actual:
+    ⚠ Python 3.14.0 de 64 bits detectado
+
+  Opción A: Instalar Python 32-bit (RECOMENDADO)
+  ────────────────────────────────────────────────
+  
+    1. Ir a: https://www.python.org/downloads/
+    
+    2. Descargar: Python 3.12.x - Windows installer (32-bit)
+    
+    3. Instalar en: C:\Python312-32
+       ☑ Add Python to PATH
+       ☑ Install for all users
+    
+    4. Abrir PowerShell y ejecutar:
+       C:\Python312-32\python.exe -m pip install pyinstaller
+    
+    5. Compilar:
+       cd C:\DEVPY\ReadQrBit
+       C:\Python312-32\python.exe -m PyInstaller ^
+         --onefile --windowed ^
+         --name=ReadQR ^
+         --icon=NONE ReadQr.py
+    
+    6. Resultado:
+       dist\ReadQR.exe (32 bits - Compatible con TODOS los Windows)
+
+
+  Opción B: Usar Python actual de 64-bit
+  ──────────────────────────────────────
+  
+    1. Instalar PyInstaller:
+       pip install pyinstaller
+    
+    2. Ejecutar:
+       build_exe.bat
+    
+    3. Resultado:
+       dist\ReadQR_x64.exe (Solo Windows de 64 bits)
+    
+    ⚠ ADVERTENCIA: No funcionará en Windows de 32 bits
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🔍 VERIFICACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Para verificar su configuración:
+  
+    python verificar_compatibilidad.py
+  
+  O de forma rápida:
+  
+    python -c "import platform; print(platform.architecture()[0])"
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ❓ PREGUNTAS FRECUENTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  P: ¿Puedo tener Python 32 y 64 bits instalados juntos?
+  R: Sí, sin problemas. Use rutas diferentes.
+
+  P: ¿Cuál funciona en más computadoras?
+  R: El ejecutable de 32 bits funciona en TODAS.
+
+  P: ¿Hay diferencia de velocidad?
+  R: Mínima e imperceptible para esta aplicación.
+
+  P: ¿Qué tamaño tienen los .exe?
+  R: Ambos ~8-10 MB (incluyen tkinter).
+
+  P: ¿Puedo renombrar ReadQR_x32.exe a ReadQR.exe?
+  R: Sí, perfectamente.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📚 DOCUMENTACIÓN ADICIONAL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Ver archivo completo: COMPATIBILIDAD_32_64_BITS.txt
+
+
+════════════════════════════════════════════════════════════════════
+Versión: 1.0 | Fecha: Diciembre 2025
+════════════════════════════════════════════════════════════════════

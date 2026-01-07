@@ -1,0 +1,142 @@
+╔════════════════════════════════════════════════════════════════════╗
+║                    INICIO RÁPIDO                                   ║
+║              Lector de Códigos QR - AFIP                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PASO 1: VERIFICAR QUE PYTHON ESTÉ INSTALADO                      │
+└────────────────────────────────────────────────────────────────────┘
+
+Abrir PowerShell o CMD y ejecutar:
+  python --version
+
+Si no está instalado, descargar desde: https://www.python.org/
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PASO 2: PROBAR LA APLICACIÓN                                     │
+└────────────────────────────────────────────────────────────────────┘
+
+Ejecutar:
+  python ReadQr.py
+
+Se abrirá la ventana del lector de QR.
+Para probar, puede pegar esta URL en el campo de entrada:
+
+https://www.arca.gob.ar/fe/qr/?p=eyJ2ZXIiOjEsImZlY2hhIjoiMjAyNS0wOS0wMSIsImN1aXQiOjIwMTY4NTY5MjEyLCJwdG9WdGEiOjEsInRpcG9DbXAiOjEsIm5yb0NtcCI6MjM0LCJpbXBvcnRlIjoxODYzNDk5LjMzLCJtb25lZGEiOiJQRVMiLCJjdHoiOjEsInRpcG9Eb2NSZWMiOjgwLCJucm9Eb2NSZWMiOjMwNTI3MTUxNDUzLCJ0aXBvQ29kQXV0IjoiRSIsImNvZEF1dCI6NzUzNTI0MDA5NzQ4Nzh9
+
+Presionar ENTER o esperar a que se procese automáticamente.
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PASO 3: EJECUTAR PRUEBAS AUTOMÁTICAS                             │
+└────────────────────────────────────────────────────────────────────┘
+
+Para verificar que todo funcione correctamente:
+  python run_tests.py
+
+Debe mostrar: "¡TODAS LAS PRUEBAS PASARON EXITOSAMENTE!"
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PASO 4: GENERAR EL ARCHIVO .EXE                                  │
+└────────────────────────────────────────────────────────────────────┘
+
+A. Instalar PyInstaller (solo una vez):
+   Ejecutar: install_dependencies.bat
+
+B. Generar el ejecutable:
+   Ejecutar: build_exe.bat
+   
+   IMPORTANTE: Para compatibilidad con Windows 32 y 64 bits:
+   - Instalar Python 32-bit
+   - Generar con build_exe.bat
+   - El .exe de 32 bits funciona en TODOS los Windows
+   
+   Ver COMPATIBILIDAD_32_64_BITS.txt para más detalles
+
+C. El archivo ReadQR.exe estará en la carpeta: dist\
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PASO 5: USAR DESDE CLARION 5.5                                   │
+└────────────────────────────────────────────────────────────────────┘
+
+1. Copiar dist\ReadQR.exe a la carpeta de su aplicación Clarion
+
+2. En Clarion, ejecutar:
+   RUN('ReadQR.exe', 1)
+
+3. Leer el archivo generado:
+   OPEN(ArchivoQR{PROP:Name} = 'datos_qr.txt')
+   
+   Ver ejemplos completos en: integracion_clarion.clw
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  ARCHIVOS INCLUIDOS                                                │
+└────────────────────────────────────────────────────────────────────┘
+
+ReadQr.py                   - Aplicación principal
+build_exe.bat               - Script para generar .exe
+install_dependencies.bat    - Instalador de dependencias
+run_tests.py                - Suite de pruebas automatizadas
+test_decode.py              - Prueba de decodificación
+integracion_clarion.clw     - Código de ejemplo para Clarion
+README.txt                  - Documentación técnica
+MANUAL_USUARIO.txt          - Manual completo del usuario
+INICIO_RAPIDO.txt          - Este archivo
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  FLUJO DE USO NORMAL                                               │
+└────────────────────────────────────────────────────────────────────┘
+
+1. Usuario ejecuta ReadQR.exe (desde Clarion o manualmente)
+2. Ventana se abre con campo de entrada activo
+3. Usuario escanea código QR con lector
+4. URL se ingresa automáticamente
+5. Aplicación decodifica y muestra datos
+6. Usuario verifica los datos
+7. Usuario presiona "Confirmar"
+8. Se genera archivo datos_qr.txt
+9. Aplicación se cierra
+10. Clarion lee datos_qr.txt
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  SOLUCIÓN RÁPIDA DE PROBLEMAS                                      │
+└────────────────────────────────────────────────────────────────────┘
+
+❌ "Python no está instalado"
+   → Instalar Python desde https://www.python.org/
+
+❌ "PyInstaller no está instalado"
+   → Ejecutar: pip install pyinstaller
+
+❌ "Error al decodificar"
+   → Verificar que la URL comience con https://www.arca.gob.ar/fe/qr/?p=
+
+❌ "No se genera datos_qr.txt"
+   → Verificar que se presione "Confirmar"
+   → Verificar permisos de escritura
+
+❌ "El lector QR no funciona"
+   → Verificar que el lector esté configurado para enviar ENTER
+   → Probar pegando manualmente una URL
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  DATOS DE CONTACTO Y SOPORTE                                       │
+└────────────────────────────────────────────────────────────────────┘
+
+Documentación AFIP sobre códigos QR:
+https://www.afip.gob.ar/fe/documentos/RECE.pdf
+
+Para más ayuda, consultar MANUAL_USUARIO.txt
+
+
+════════════════════════════════════════════════════════════════════
+Versión: 1.0 | Fecha: Diciembre 2025
+════════════════════════════════════════════════════════════════════

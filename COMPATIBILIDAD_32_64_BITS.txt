@@ -1,0 +1,272 @@
+╔════════════════════════════════════════════════════════════════════╗
+║         GUÍA DE COMPATIBILIDAD 32/64 BITS                          ║
+║              Lector de Códigos QR - AFIP                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  IMPORTANTE - ARQUITECTURAS DE WINDOWS                             │
+└────────────────────────────────────────────────────────────────────┘
+
+Windows 32 bits (x86):
+  ✓ Solo puede ejecutar aplicaciones de 32 bits
+  ✓ Cada vez menos común (sistemas antiguos)
+
+Windows 64 bits (x64):
+  ✓ Puede ejecutar aplicaciones de 32 bits (WoW64)
+  ✓ Puede ejecutar aplicaciones de 64 bits
+  ✓ La mayoría de sistemas modernos
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  ESTRATEGIAS DE COMPATIBILIDAD                                     │
+└────────────────────────────────────────────────────────────────────┘
+
+OPCIÓN 1: EJECUTABLE DE 32 BITS (RECOMENDADO) ⭐
+  
+  VENTAJAS:
+    ✓ Funciona en Windows 32 bits
+    ✓ Funciona en Windows 64 bits
+    ✓ Compatible universalmente
+    ✓ Solo necesita distribuir un archivo
+  
+  DESVENTAJAS:
+    - Ligeramente menos eficiente en sistemas de 64 bits
+  
+  CÓMO GENERAR:
+    1. Instalar Python 32-bit desde:
+       https://www.python.org/downloads/
+       Elegir: "Windows installer (32-bit)"
+    
+    2. Ejecutar:
+       build_exe.bat
+    
+    3. Distribuir:
+       dist\ReadQR_x32.exe
+
+
+OPCIÓN 2: AMBAS VERSIONES (ÓPTIMO)
+  
+  VENTAJAS:
+    ✓ Máximo rendimiento en cada sistema
+    ✓ Profesional
+  
+  DESVENTAJAS:
+    - Requiere tener Python 32 y 64 bits instalados
+    - Dos archivos para distribuir
+  
+  CÓMO GENERAR:
+    1. Instalar Python 32-bit Y Python 64-bit
+    
+    2. Ejecutar:
+       build_both_versions.bat
+    
+    3. Distribuir:
+       dist\ReadQR_x32.exe (para Windows 32 bits)
+       dist\ReadQR_x64.exe (para Windows 64 bits)
+
+
+OPCIÓN 3: SOLO 64 BITS (NO RECOMENDADO)
+  
+  VENTAJAS:
+    ✓ Mejor rendimiento
+  
+  DESVENTAJAS:
+    ✗ NO funciona en Windows 32 bits
+  
+  CÓMO GENERAR:
+    1. Instalar Python 64-bit
+    2. Ejecutar: build_exe.bat
+    3. Distribuir: dist\ReadQR_x64.exe
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  RECOMENDACIÓN PARA CLARION 5.5                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+Para máxima compatibilidad con sistemas que ejecutan Clarion 5.5
+(que puede estar en sistemas de 32 o 64 bits):
+
+  ✅ GENERAR LA VERSIÓN DE 32 BITS
+
+Esta es la mejor opción porque:
+  • Funciona en TODOS los sistemas Windows
+  • Solo un archivo .exe para distribuir
+  • Más simple de mantener
+  • Clarion 5.5 es de 32 bits de todas formas
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  INSTRUCCIONES DETALLADAS                                          │
+└────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════
+GENERAR VERSIÓN UNIVERSAL (32 BITS)
+═══════════════════════════════════════════════════════════════════
+
+PASO 1: Verificar arquitectura de Python actual
+  
+  python -c "import platform; print(platform.architecture()[0])"
+  
+  Si muestra "64bit", necesita instalar Python 32-bit
+
+PASO 2: Instalar Python 32-bit
+  
+  1. Ir a: https://www.python.org/downloads/
+  2. Descargar: "Windows installer (32-bit)"
+  3. Durante instalación:
+     - Marcar "Add Python to PATH"
+     - Elegir "Customize installation"
+     - Marcar todas las opciones
+     - En "Advanced Options":
+       * Cambiar ruta a: C:\Python312-32
+       (para no conflictar con versión de 64 bits)
+
+PASO 3: Instalar PyInstaller en Python 32-bit
+  
+  C:\Python312-32\python.exe -m pip install pyinstaller
+
+PASO 4: Generar el ejecutable
+  
+  C:\Python312-32\python.exe -m PyInstaller --onefile --windowed --name=ReadQR_x32 --icon=NONE ReadQr.py
+
+PASO 5: Verificar
+  
+  El archivo estará en: dist\ReadQR_x32.exe
+  Renombrar a: ReadQR.exe
+
+
+═══════════════════════════════════════════════════════════════════
+GENERAR AMBAS VERSIONES
+═══════════════════════════════════════════════════════════════════
+
+PASO 1: Instalar ambas versiones de Python
+  
+  Python 64-bit: C:\Program Files\Python312
+  Python 32-bit: C:\Program Files (x86)\Python312
+  
+  O en rutas personalizadas:
+  Python 64-bit: C:\Python312-64
+  Python 32-bit: C:\Python312-32
+
+PASO 2: Instalar PyInstaller en ambos
+  
+  C:\Python312-64\python.exe -m pip install pyinstaller
+  C:\Python312-32\python.exe -m pip install pyinstaller
+
+PASO 3: Editar build_both_versions.bat
+  
+  Ajustar las rutas PYTHON64 y PYTHON32 según su instalación
+
+PASO 4: Ejecutar
+  
+  build_both_versions.bat
+
+PASO 5: Distribuir
+  
+  dist\ReadQR_x64.exe → Para Windows 64 bits
+  dist\ReadQR_x32.exe → Para Windows 32 bits
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  INTEGRACIÓN CON CLARION                                           │
+└────────────────────────────────────────────────────────────────────┘
+
+OPCIÓN A: Detección automática
+  
+  ! Detectar arquitectura de Windows
+  IF SYSTEM{PROP:Version} >= 6.0  ! Windows Vista o superior
+    ! La mayoría son 64 bits, pero usar 32 bits funciona igual
+    RUN('ReadQR_x32.exe', 1)
+  ELSE
+    RUN('ReadQR_x32.exe', 1)
+  END
+
+
+OPCIÓN B: Usar siempre versión de 32 bits (RECOMENDADO)
+  
+  RUN('ReadQR.exe', 1)  ! Versión de 32 bits renombrada
+
+
+OPCIÓN C: Tener ambas versiones
+  
+  ! Detectar si Windows es de 64 bits
+  SysInfo   GROUP,PRE()
+  Is64Bit     BYTE
+            END
+  
+  ! Determinar qué ejecutable usar
+  IF SysInfo:Is64Bit
+    RUN('ReadQR_x64.exe', 1)
+  ELSE
+    RUN('ReadQR_x32.exe', 1)
+  END
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  VERIFICACIÓN DE ARQUITECTURA                                      │
+└────────────────────────────────────────────────────────────────────┘
+
+Para verificar qué versión de Python tiene instalada:
+
+  python --version
+  python -c "import platform; print(platform.architecture())"
+
+Para verificar la arquitectura de un .exe generado:
+
+  1. Usar herramienta "Dependency Walker" (depends.exe)
+  2. O ejecutar en PowerShell:
+     [System.Reflection.Assembly]::LoadFile("ruta\ReadQR.exe").GetName().ProcessorArchitecture
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  TAMAÑOS APROXIMADOS                                               │
+└────────────────────────────────────────────────────────────────────┘
+
+ReadQR_x32.exe:  ~8-10 MB
+ReadQR_x64.exe:  ~9-11 MB
+
+Nota: tkinter incluye muchas bibliotecas gráficas
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  PREGUNTAS FRECUENTES                                              │
+└────────────────────────────────────────────────────────────────────┘
+
+P: ¿Qué versión debo usar si no sé qué Windows tienen mis usuarios?
+R: Use la versión de 32 bits (ReadQR_x32.exe). Funciona en todos.
+
+P: ¿Puedo renombrar ReadQR_x32.exe a ReadQR.exe?
+R: Sí, perfectamente. Es solo un nombre.
+
+P: ¿La versión de 32 bits es más lenta?
+R: No notablemente para esta aplicación. La diferencia es mínima.
+
+P: ¿Puedo tener Python 32 y 64 bits instalados simultáneamente?
+R: Sí, sin problemas. Solo use rutas diferentes.
+
+P: ¿Qué pasa si ejecuto la versión de 64 bits en Windows de 32 bits?
+R: No funcionará. Mostrará error al intentar ejecutar.
+
+P: ¿Qué pasa si ejecuto la versión de 32 bits en Windows de 64 bits?
+R: Funciona perfectamente mediante WoW64 (Windows-on-Windows 64-bit).
+
+
+┌────────────────────────────────────────────────────────────────────┐
+│  RESUMEN - MEJOR PRÁCTICA                                          │
+└────────────────────────────────────────────────────────────────────┘
+
+Para distribución con Clarion 5.5:
+
+  1. ✅ Instalar Python 32-bit
+  2. ✅ Ejecutar: build_exe.bat
+  3. ✅ Renombrar dist\ReadQR_x32.exe a dist\ReadQR.exe
+  4. ✅ Distribuir solo ReadQR.exe
+  5. ✅ En Clarion: RUN('ReadQR.exe', 1)
+
+¡Esta configuración funcionará en TODOS los equipos! 🎯
+
+
+════════════════════════════════════════════════════════════════════
+Versión: 1.0 | Fecha: Diciembre 2025
+════════════════════════════════════════════════════════════════════

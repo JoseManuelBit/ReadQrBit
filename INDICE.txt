@@ -1,0 +1,281 @@
+╔════════════════════════════════════════════════════════════════════╗
+║              ÍNDICE DE ARCHIVOS DEL PROYECTO                       ║
+║              Lector de Códigos QR - AFIP                           ║
+╚════════════════════════════════════════════════════════════════════╝
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📋 DOCUMENTACIÓN - LÉAME PRIMERO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  1. ⭐ RESUMEN_COMPATIBILIDAD.txt
+     → Resumen ejecutivo sobre compatibilidad 32/64 bits
+     → LEER PRIMERO si necesita compatibilidad universal
+
+  2. 🚀 INICIO_RAPIDO.txt
+     → Guía de inicio rápido (5 pasos)
+     → Para comenzar inmediatamente
+
+  3. 📖 MANUAL_USUARIO.txt
+     → Manual completo del usuario
+     → Uso detallado de la aplicación
+
+  4. 💻 COMPATIBILIDAD_32_64_BITS.txt
+     → Guía completa sobre arquitecturas
+     → Instrucciones paso a paso
+     → Preguntas frecuentes
+
+  5. ℹ️ README.txt
+     → Información general del proyecto
+     → Descripción y características
+
+  6. 📁 ESTRUCTURA.txt
+     → Estructura visual del proyecto
+     → Flujo de trabajo
+
+  7. 📑 INDICE.txt
+     → Este archivo
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🐍 CÓDIGO FUENTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  8. ⭐ ReadQr.py
+     → Aplicación principal en Python
+     → Interfaz gráfica con tkinter
+     → Decodificador de QR (Base64 + JSON)
+     → Genera: datos_qr.txt
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🔨 SCRIPTS DE COMPILACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  9. ⭐ build_exe.bat
+     → Genera ejecutable según arquitectura de Python
+     → Detecta automáticamente 32 o 64 bits
+     → Crea: dist\ReadQR_x32.exe o dist\ReadQR_x64.exe
+     → También crea: dist\ReadQR.exe
+
+  10. 🔧 build_both_versions.bat
+      → Genera AMBAS versiones (32 y 64 bits)
+      → Requiere: Python 32-bit Y Python 64-bit
+      → Crea: dist\ReadQR_x32.exe Y dist\ReadQR_x64.exe
+
+  11. 📦 install_dependencies.bat
+      → Instala PyInstaller
+      → Ejecutar solo una vez
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ✅ PRUEBAS Y VERIFICACIÓN
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  12. ✅ run_tests.py
+      → Suite completa de pruebas automatizadas
+      → Verifica: decodificación, formateo, guardado, errores
+      → Ejecutar: python run_tests.py
+
+  13. 🧪 test_decode.py
+      → Prueba simple de decodificación
+      → Decodifica URL de ejemplo
+      → Ejecutar: python test_decode.py
+
+  14. 🔍 verificar_compatibilidad.py
+      → Verifica configuración del sistema
+      → Detecta arquitectura de Python
+      → Muestra recomendaciones personalizadas
+      → Ejecutar: python verificar_compatibilidad.py
+
+  15. 🔍 verificar_arquitectura.bat
+      → Versión batch del verificador
+      → Más simple, solo muestra arquitectura
+      → Ejecutar: verificar_arquitectura.bat
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 💼 INTEGRACIÓN CON CLARION 5.5
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  16. ⭐ ejemplo_clarion_completo.clw
+      → Código completo para Clarion 5.5
+      → Estructuras de datos
+      → Funciones de extracción
+      → Ejemplo de ventana
+      → Listo para copiar y pegar
+
+  17. 💼 integracion_clarion.clw
+      → Ejemplo básico de integración
+      → Funciones auxiliares
+      → Más simple que el completo
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📤 ARCHIVOS GENERADOS (después de compilar)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  18. dist\ReadQR.exe
+      → Ejecutable principal
+      → Copia del _x32 o _x64 según compilación
+
+  19. dist\ReadQR_x32.exe
+      → Versión de 32 bits
+      → Funciona en Windows de 32 Y 64 bits ⭐
+
+  20. dist\ReadQR_x64.exe
+      → Versión de 64 bits
+      → Solo funciona en Windows de 64 bits
+
+  21. datos_qr.txt
+      → Archivo generado al confirmar en la app
+      → Contiene datos decodificados
+      → Se crea en la carpeta donde se ejecuta el .exe
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🗂️ CARPETAS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  build/
+    → Archivos temporales de PyInstaller
+    → Se puede eliminar después de compilar
+
+  dist/
+    → Ejecutables generados
+    → Esta es la carpeta importante para distribución
+
+  __pycache__/
+    → Cache de Python
+    → Se puede eliminar
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🎯 GUÍA DE USO SEGÚN PERFIL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  👨‍💻 DESARROLLADOR PYTHON (Primera vez)
+  ────────────────────────────────────────
+    1. Leer: RESUMEN_COMPATIBILIDAD.txt
+    2. Ejecutar: python verificar_compatibilidad.py
+    3. Ejecutar: python run_tests.py
+    4. Leer: COMPATIBILIDAD_32_64_BITS.txt
+    5. Instalar Python 32-bit (para compatibilidad)
+    6. Ejecutar: build_exe.bat
+
+
+  👨‍💼 DESARROLLADOR CLARION
+  ────────────────────────────
+    1. Leer: INICIO_RAPIDO.txt
+    2. Copiar: dist\ReadQR.exe a su proyecto
+    3. Ver: ejemplo_clarion_completo.clw
+    4. Integrar en su aplicación
+
+
+  👤 USUARIO FINAL
+  ───────────────
+    1. Leer: MANUAL_USUARIO.txt
+    2. Ejecutar: ReadQR.exe
+    3. Escanear código QR
+    4. Confirmar
+
+
+  🔧 ADMINISTRADOR DE SISTEMAS
+  ──────────────────────────────
+    1. Leer: RESUMEN_COMPATIBILIDAD.txt
+    2. Decidir: ¿32 bits, 64 bits, o ambas?
+    3. Verificar: verificar_compatibilidad.py
+    4. Compilar según necesidad
+    5. Distribuir a usuarios
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📊 MATRIZ DE COMPATIBILIDAD
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+                        │ Windows   │ Windows   │
+  Ejecutable            │ 32 bits   │ 64 bits   │ Recomendado
+  ──────────────────────┼───────────┼───────────┼──────────────
+  ReadQR_x32.exe        │    ✓      │    ✓      │     ⭐
+  ReadQR_x64.exe        │    ✗      │    ✓      │
+  ──────────────────────┴───────────┴───────────┴──────────────
+
+  ⭐ = RECOMENDADO para máxima compatibilidad
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 🚀 FLUJO DE TRABAJO COMPLETO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  DESARROLLO
+  ──────────
+    1. Verificar → verificar_compatibilidad.py
+    2. Probar   → python run_tests.py
+    3. Compilar → build_exe.bat
+    4. Verificar → ejecutar dist\ReadQR.exe
+
+  DISTRIBUCIÓN
+  ────────────
+    1. Copiar dist\ReadQR_x32.exe a carpeta destino
+    2. Renombrar a ReadQR.exe (opcional)
+    3. Distribuir a usuarios
+
+  INTEGRACIÓN CLARION
+  ───────────────────
+    1. Copiar ReadQR.exe a carpeta del proyecto
+    2. Agregar código de ejemplo_clarion_completo.clw
+    3. Compilar proyecto Clarion
+    4. Probar
+
+  USO FINAL
+  ─────────
+    1. Usuario ejecuta aplicación Clarion
+    2. Clarion ejecuta: RUN('ReadQR.exe', 1)
+    3. Usuario escanea código QR
+    4. Usuario confirma
+    5. Se genera datos_qr.txt
+    6. Clarion lee datos_qr.txt
+    7. Clarion procesa datos
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ 📞 SOPORTE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  Problemas comunes:
+    • Ver sección "SOLUCIÓN DE PROBLEMAS" en MANUAL_USUARIO.txt
+    • Revisar COMPATIBILIDAD_32_64_BITS.txt
+    • Ejecutar verificar_compatibilidad.py
+
+  Información AFIP:
+    • https://www.afip.gob.ar/fe/documentos/RECE.pdf
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+ ✨ ARCHIVOS RECOMENDADOS PARA CADA CASO
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  "Quiero empezar rápido"
+    → INICIO_RAPIDO.txt
+
+  "Necesito compatibilidad 32/64 bits"
+    → RESUMEN_COMPATIBILIDAD.txt
+    → COMPATIBILIDAD_32_64_BITS.txt
+
+  "Quiero integrar con Clarion"
+    → ejemplo_clarion_completo.clw
+
+  "Necesito el manual completo"
+    → MANUAL_USUARIO.txt
+
+  "Quiero verificar mi sistema"
+    → python verificar_compatibilidad.py
+
+  "Quiero probar que funciona"
+    → python run_tests.py
+
+
+════════════════════════════════════════════════════════════════════
+Total de archivos: 21
+Versión: 1.0 | Fecha: Diciembre 2025
+════════════════════════════════════════════════════════════════════
